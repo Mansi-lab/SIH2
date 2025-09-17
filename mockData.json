@@ -1,0 +1,281 @@
+{
+  "states": {
+    "UP": {
+      "name": "Uttar Pradesh",
+      "districts": [
+        "Lucknow", "Kanpur", "Agra", "Varanasi", "Allahabad", "Meerut", 
+        "Ghaziabad", "Noida", "Bareilly", "Moradabad", "Saharanpur"
+      ],
+      "climate": {
+        "annualRainfall": 1050,
+        "rainyDays": 65,
+        "averageTemperature": 25.5,
+        "climateZone": "Semi-arid"
+      },
+      "groundwater": {
+        "principalAquifer": "Alluvium",
+        "averageDepth": "8-15m",
+        "quality": "Moderately saline",
+        "rechargeRate": "Medium"
+      },
+      "policies": {
+        "incentives": "Property tax rebate up to 10%",
+        "mandatoryAreas": ["Noida", "Ghaziabad", "Lucknow"],
+        "permits": "Required for >10,000L capacity"
+      }
+    },
+    "MH": {
+      "name": "Maharashtra", 
+      "districts": [
+        "Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad", "Solapur",
+        "Thane", "Kolhapur", "Sangli", "Satara", "Ahmednagar"
+      ],
+      "climate": {
+        "annualRainfall": 1200,
+        "rainyDays": 55,
+        "averageTemperature": 26.8,
+        "climateZone": "Semi-arid to Sub-humid"
+      },
+      "groundwater": {
+        "principalAquifer": "Basalt",
+        "averageDepth": "5-20m",
+        "quality": "Good to Saline",
+        "rechargeRate": "Low-Medium"
+      },
+      "policies": {
+        "incentives": "FSI benefits for new constructions",
+        "mandatoryAreas": ["Mumbai", "Pune", "Nashik"],
+        "permits": "Required for >5,000L capacity"
+      }
+    },
+    "KA": {
+      "name": "Karnataka",
+      "districts": [
+        "Bangalore", "Mysore", "Mangalore", "Hubli", "Belgaum", "Gulbarga",
+        "Davangere", "Bellary", "Bijapur", "Shimoga", "Tumkur"
+      ],
+      "climate": {
+        "annualRainfall": 1350,
+        "rainyDays": 70,
+        "averageTemperature": 24.2,
+        "climateZone": "Sub-humid"
+      },
+      "groundwater": {
+        "principalAquifer": "Granite-Gneiss",
+        "averageDepth": "10-25m",
+        "quality": "Good",
+        "rechargeRate": "Low"
+      },
+      "policies": {
+        "incentives": "Water tax rebate",
+        "mandatoryAreas": ["Bangalore", "Mysore"],
+        "permits": "Required for >8,000L capacity"
+      }
+    },
+    "TN": {
+      "name": "Tamil Nadu",
+      "districts": [
+        "Chennai", "Coimbatore", "Madurai", "Salem", "Tiruchirappalli", "Tirunelveli",
+        "Vellore", "Erode", "Thanjavur", "Dindigul", "Cuddalore"
+      ],
+      "climate": {
+        "annualRainfall": 950,
+        "rainyDays": 48,
+        "averageTemperature": 28.6,
+        "climateZone": "Semi-arid"
+      },
+      "groundwater": {
+        "principalAquifer": "Crystalline",
+        "averageDepth": "6-18m",
+        "quality": "Saline in coastal areas",
+        "rechargeRate": "Low"
+      },
+      "policies": {
+        "incentives": "Subsidy for installation",
+        "mandatoryAreas": ["Chennai", "Coimbatore"],
+        "permits": "Mandatory for all new buildings"
+      }
+    },
+    "GJ": {
+      "name": "Gujarat",
+      "districts": [
+        "Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar",
+        "Gandhinagar", "Anand", "Bharuch", "Mehsana", "Patan"
+      ],
+      "climate": {
+        "annualRainfall": 800,
+        "rainyDays": 35,
+        "averageTemperature": 27.8,
+        "climateZone": "Arid to Semi-arid"
+      },
+      "groundwater": {
+        "principalAquifer": "Alluvium",
+        "averageDepth": "15-40m",
+        "quality": "Saline in coastal areas",
+        "rechargeRate": "Medium"
+      },
+      "policies": {
+        "incentives": "Government subsidy available",
+        "mandatoryAreas": ["Ahmedabad", "Surat"],
+        "permits": "Required for >15,000L capacity"
+      }
+    },
+    "RJ": {
+      "name": "Rajasthan",
+      "districts": [
+        "Jaipur", "Jodhpur", "Kota", "Bikaner", "Ajmer", "Udaipur",
+        "Bharatpur", "Alwar", "Sikar", "Pali", "Churu"
+      ],
+      "climate": {
+        "annualRainfall": 650,
+        "rainyDays": 28,
+        "averageTemperature": 27.3,
+        "climateZone": "Arid"
+      },
+      "groundwater": {
+        "principalAquifer": "Sandstone",
+        "averageDepth": "20-50m",
+        "quality": "Saline",
+        "rechargeRate": "Medium-High"
+      },
+      "policies": {
+        "incentives": "Water conservation rebate",
+        "mandatoryAreas": ["Jaipur", "Jodhpur"],
+        "permits": "Required for >12,000L capacity"
+      }
+    }
+  },
+  "structureTypes": {
+    "rechargePit": {
+      "name": "Recharge Pit with Storage Tank",
+      "suitableFor": ["High infiltration soil", "Medium space availability"],
+      "components": [
+        "Excavated pit",
+        "Filter media layers",
+        "Storage tank",
+        "Overflow system",
+        "First flush diverter"
+      ],
+      "maintenance": "Quarterly cleaning, Annual media replacement",
+      "lifespan": "15-20 years",
+      "efficiency": "85%"
+    },
+    "undergroundTank": {
+      "name": "Underground Storage Tank",
+      "suitableFor": ["Low infiltration soil", "Urban areas"],
+      "components": [
+        "RCC/Ferrocement tank",
+        "Inlet filtration",
+        "Pump system",
+        "Distribution network"
+      ],
+      "maintenance": "Monthly cleaning, Biannual pump service",
+      "lifespan": "25-30 years", 
+      "efficiency": "80%"
+    },
+    "rechargeWell": {
+      "name": "Recharge Well",
+      "suitableFor": ["Moderate space", "Medium infiltration"],
+      "components": [
+        "Concrete rings",
+        "Gravel filter",
+        "Perforated pipes",
+        "Well head cover"
+      ],
+      "maintenance": "Monthly inspection, Annual cleaning",
+      "lifespan": "20-25 years",
+      "efficiency": "90%"
+    },
+    "rooftopStorage": {
+      "name": "Rooftop Storage with Filter",
+      "suitableFor": ["Limited space", "Immediate use"],
+      "components": [
+        "HDPE/Fiberglass tank",
+        "Sand-gravel filter",
+        "PVC piping",
+        "Tap system"
+      ],
+      "maintenance": "Monthly tank cleaning, Filter replacement",
+      "lifespan": "10-15 years",
+      "efficiency": "75%"
+    }
+  },
+  "costFactors": {
+    "materials": {
+      "cement": 450,
+      "steel": 65000,
+      "bricks": 8,
+      "sand": 1800,
+      "aggregate": 2200,
+      "pipes": 120,
+      "tanks": 25,
+      "filters": 1500
+    },
+    "labor": {
+      "skilled": 800,
+      "unskilled": 400,
+      "mason": 900,
+      "plumber": 700,
+      "electrician": 750
+    },
+    "regional_multipliers": {
+      "UP": 0.9,
+      "MH": 1.2,
+      "KA": 1.1,
+      "TN": 1.0,
+      "GJ": 1.05,
+      "RJ": 0.95
+    }
+  },
+  "sampleProjects": [
+    {
+      "location": "Noida, UP",
+      "roofArea": 120,
+      "structure": "Underground Storage Tank",
+      "cost": 45000,
+      "annualSavings": 18000,
+      "payback": 2.5
+    },
+    {
+      "location": "Pune, MH", 
+      "roofArea": 200,
+      "structure": "Recharge Pit with Storage Tank",
+      "cost": 65000,
+      "annualSavings": 28000,
+      "payback": 2.3
+    },
+    {
+      "location": "Bangalore, KA",
+      "roofArea": 150,
+      "structure": "Recharge Well",
+      "cost": 35000,
+      "annualSavings": 22000,
+      "payback": 1.6
+    }
+  ],
+  "regulations": {
+    "nationalGuidelines": [
+      "Manual on Artificial Recharge of Ground Water - CGWB",
+      "Model Building Bye-Laws 2016 - MoHUA", 
+      "National Water Policy 2012",
+      "Jal Shakti Abhiyan Guidelines"
+    ],
+    "buildingCodes": {
+      "mandatory": "Buildings >300 sq.m plot area",
+      "voluntary": "Incentives for smaller buildings",
+      "newConstructions": "All new constructions >100 sq.m"
+    }
+  },
+  "waterQuality": {
+    "parameters": {
+      "pH": "6.5-8.5",
+      "TDS": "<1000 mg/L",
+      "turbidity": "<10 NTU",
+      "bacteriological": "Nil coliform"
+    },
+    "treatment": {
+      "basic": ["Sand filtration", "Chlorination"],
+      "advanced": ["Multi-stage filtration", "UV treatment", "RO if needed"]
+    }
+  }
+}

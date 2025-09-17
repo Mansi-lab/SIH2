@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTRWH Assessment Tool - CGWB</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-tint"></i> RTRWH Assessment Tool</h1>
+                <p>Central Ground Water Board (CGWB) - Ministry of Jal Shakti</p>
+            </div>
+            <div class="header-controls">
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">User Name</span>
+                        <span class="user-type" id="userType">Individual</span>
+                    </div>
+                    <div class="user-menu">
+                        <button class="menu-btn" id="userMenuBtn">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="userDropdown">
+                            <a href="#" onclick="viewProfile()">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <a href="#" onclick="viewHistory()">
+                                <i class="fas fa-history"></i> Assessment History
+                            </a>
+                            <a href="#" onclick="viewSettings()">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="language-toggle">
+                    <button id="langToggle" class="lang-btn">हिन्दी</button>
+                </div>
+                <div class="auth-buttons" id="authButtons">
+                    <a href="login.html" class="auth-btn login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 data-en="Assess Your Rooftop Rainwater Harvesting Potential" 
+                    data-hi="अपनी छत वर्षा जल संचयन क्षमता का आकलन करें">
+                    Assess Your Rooftop Rainwater Harvesting Potential
+                </h2>
+                <p data-en="Get personalized recommendations for rainwater harvesting and artificial recharge structures based on your location and requirements." 
+                   data-hi="अपने स्थान और आवश्यकताओं के आधार पर वर्षा जल संचयन और कृत्रिम पुनर्भरण संरचनाओं की व्यक्तिगत सिफारिशें प्राप्त करें।">
+                   Get personalized recommendations for rainwater harvesting and artificial recharge structures based on your location and requirements.
+                </p>
+            </section>
+
+            <!-- Assessment Form -->
+            <section class="assessment-form" id="assessmentForm">
+                <div class="form-container">
+                    <h3 data-en="Property Assessment Details" data-hi="संपत्ति मूल्यांकन विवरण">
+                        Property Assessment Details
+                    </h3>
+                    
+                    <form id="rtrwhForm">
+                        <div class="form-grid">
+                            <!-- Personal Information -->
+                            <div class="form-group">
+                                <label for="userName" data-en="Name" data-hi="नाम">Name</label>
+                                <input type="text" id="userName" name="userName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone" data-en="Phone Number" data-hi="फोन नंबर">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+
+                            <!-- Location Details -->
+                            <div class="form-group">
+                                <label for="state" data-en="State" data-hi="राज्य">State</label>
+                                <select id="state" name="state" required>
+                                    <option value="">Select State</option>
+                                    <option value="UP">Uttar Pradesh</option>
+                                    <option value="MH">Maharashtra</option>
+                                    <option value="KA">Karnataka</option>
+                                    <option value="TN">Tamil Nadu</option>
+                                    <option value="GJ">Gujarat</option>
+                                    <option value="RJ">Rajasthan</option>
+                                    <option value="WB">West Bengal</option>
+                                    <option value="MP">Madhya Pradesh</option>
+                                    <option value="HR">Haryana</option>
+                                    <option value="PB">Punjab</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="district" data-en="District" data-hi="जिला">District</label>
+                                <input type="text" id="district" name="district" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pincode" data-en="PIN Code" data-hi="पिन कोड">PIN Code</label>
+                                <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address" data-en="Complete Address" data-hi="पूरा पता">Complete Address</label>
+                                <textarea id="address" name="address" rows="2" required></textarea>
+                            </div>
+
+                            <!-- Property Details -->
+                            <div class="form-group">
+                                <label for="roofArea" data-en="Roof Area (sq.m)" data-hi="छत का क्षेत्रफल (वर्ग मीटर)">Roof Area (sq.m)</label>
+                                <input type="number" id="roofArea" name="roofArea" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dwellers" data-en="Number of Dwellers" data-hi="निवासियों की संख्या">Number of Dwellers</label>
+                                <input type="number" id="dwellers" name="dwellers" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="openSpace" data-en="Available Open Space (sq.m)" data-hi="उपलब्ध खुली जगह (वर्ग मीटर)">Available Open Space (sq.m)</label>
+                                <input type="number" id="openSpace" name="openSpace" min="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="roofType" data-en="Roof Type" data-hi="छत का प्रकार">Roof Type</label>
+                                <select id="roofType" name="roofType" required>
+                                    <option value="">Select Roof Type</option>
+                                    <option value="concrete">Concrete/RCC</option>
+                                    <option value="tile">Tile/Clay</option>
+                                    <option value="metal">Metal Sheet</option>
+                                    <option value="asbestos">Asbestos</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="waterSource" data-en="Current Water Source" data-hi="वर्तमान जल स्रोत">Current Water Source</label>
+                                <select id="waterSource" name="waterSource" required>
+                                    <option value="">Select Water Source</option>
+                                    <option value="municipal">Municipal Supply</option>
+                                    <option value="borewell">Borewell</option>
+                                    <option value="well">Open Well</option>
+                                    <option value="tanker">Water Tanker</option>
+                                    <option value="mixed">Mixed Sources</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="soilType" data-en="Soil Type (if known)" data-hi="मिट्टी का प्रकार (यदि पता है)">Soil Type (if known)</label>
+                                <select id="soilType" name="soilType">
+                                    <option value="">Select Soil Type</option>
+                                    <option value="clay">Clay</option>
+                                    <option value="sandy">Sandy</option>
+                                    <option value="loamy">Loamy</option>
+                                    <option value="rocky">Rocky</option>
+                                    <option value="mixed">Mixed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-calculator"></i>
+                                <span data-en="Calculate Assessment" data-hi="मूल्यांकन की गणना करें">Calculate Assessment</span>
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i>
+                                <span data-en="Reset Form" data-hi="फॉर्म रीसेट करें">Reset Form</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <h3 data-en="Assessment Results" data-hi="मूल्यांकन परिणाम">Assessment Results</h3>
+                    
+                    <!-- Summary Cards -->
+                    <div class="results-grid">
+                        <div class="result-card feasibility">
+                            <div class="card-header">
+                                <i class="fas fa-check-circle"></i>
+                                <h4 data-en="Feasibility Status" data-hi="व्यवहार्यता स्थिति">Feasibility Status</h4>
+                            </div>
+                            <div class="card-content">
+                                <div class="status" id="feasibilityStatus">-</div>
+                                <div class="description" id="feasibilityDesc">-</div>
+                            </div>
+                        </div>
+
+                        <div class="result-card potential">
+                            <div class="card-header">
+                                <i class="fas fa-tint"></i>
+                                <h4 data-en="Annual Harvesting Potential" data-hi="वार्षिक संचयन क्षमता">Annual Harvesting Potential</h4>
+                            </div>
+                            <div class="card-content">
+                                <div class="value" id="harvestingPotential">-</div>
+                                <div class="unit" data-en="Liters per year" data-hi="लीटर प्रति वर्ष">Liters per year</div>
+                            </div>
+                        </div>
+
+                        <div class="result-card structure">
+                            <div class="card-header">
+                                <i class="fas fa-hammer"></i>
+                                <h4 data-en="Recommended Structure" data-hi="सुझावित संरचना">Recommended Structure</h4>
+                            </div>
+                            <div class="card-content">
+                                <div class="structure-type" id="recommendedStructure">-</div>
+                            </div>
+                        </div>
+
+                        <div class="result-card cost">
+                            <div class="card-header">
+                                <i class="fas fa-rupee-sign"></i>
+                                <h4 data-en="Estimated Cost" data-hi="अनुमानित लागत">Estimated Cost</h4>
+                            </div>
+                            <div class="card-content">
+                                <div class="value" id="estimatedCost">-</div>
+                                <div class="unit" data-en="INR" data-hi="रुपये">INR</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Information -->
+                    <div class="detailed-results">
+                        <div class="result-section">
+                            <h4 data-en="Location Information" data-hi="स्थान की जानकारी">Location Information</h4>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label data-en="Annual Rainfall:" data-hi="वार्षिक वर्षा:">Annual Rainfall:</label>
+                                    <span id="annualRainfall">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label data-en="Principal Aquifer:" data-hi="मुख्य भूजल स्तर:">Principal Aquifer:</label>
+                                    <span id="principalAquifer">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label data-en="Groundwater Depth:" data-hi="भूजल गहराई:">Groundwater Depth:</label>
+                                    <span id="groundwaterDepth">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4 data-en="Technical Specifications" data-hi="तकनीकी विनिर्देश">Technical Specifications</h4>
+                            <div id="technicalSpecs">-</div>
+                        </div>
+
+                        <div class="result-section">
+                            <h4 data-en="Cost-Benefit Analysis" data-hi="लागत-लाभ विश्लेषण">Cost-Benefit Analysis</h4>
+                            <div id="costBenefitAnalysis">-</div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="generateReport()">
+                            <i class="fas fa-download"></i>
+                            <span data-en="Download Report" data-hi="रिपोर्ट डाउनलोड करें">Download Report</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetAssessment()">
+                            <i class="fas fa-plus"></i>
+                            <span data-en="New Assessment" data-hi="नया मूल्यांकन">New Assessment</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Information Section -->
+            <section class="info-section">
+                <div class="info-cards">
+                    <div class="info-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4 data-en="What is RTRWH?" data-hi="आरटीआरडब्ल्यूएच क्या है?">What is RTRWH?</h4>
+                        <p data-en="Rooftop Rainwater Harvesting is the collection and storage of rainwater from rooftops for reuse and groundwater recharge." 
+                           data-hi="छत वर्षा जल संचयन छतों से वर्षा जल का संग्रह और भंडारण है जो पुन: उपयोग और भूजल पुनर्भरण के लिए किया जाता है।">
+                           Rooftop Rainwater Harvesting is the collection and storage of rainwater from rooftops for reuse and groundwater recharge.
+                        </p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-recycle"></i>
+                        <h4 data-en="Benefits" data-hi="लाभ">Benefits</h4>
+                        <p data-en="Reduces water bills, prevents flooding, recharges groundwater, and provides sustainable water supply." 
+                           data-hi="पानी के बिलों को कम करता है, बाढ़ को रोकता है, भूजल का पुनर्भरण करता है, और स्थायी जल आपूर्ति प्रदान करता है।">
+                           Reduces water bills, prevents flooding, recharges groundwater, and provides sustainable water supply.
+                        </p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-tools"></i>
+                        <h4 data-en="Implementation" data-hi="कार्यान्वयन">Implementation</h4>
+                        <p data-en="Simple installation with gutters, pipes, filters, and storage/recharge structures suitable for your property." 
+                           data-hi="आपकी संपत्ति के लिए उपयुक्त नालियों, पाइप, फिल्टर और भंडारण/रीचार्ज संरचनाओं के साथ सरल स्थापना।">
+                           Simple installation with gutters, pipes, filters, and storage/recharge structures suitable for your property.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Central Ground Water Board (CGWB), Ministry of Jal Shakti, Government of India</p>
+            <p data-en="Promoting Water Conservation & Sustainable Groundwater Management" 
+               data-hi="जल संरक्षण और टिकाऊ भूजल प्रबंधन को बढ़ावा देना">
+               Promoting Water Conservation & Sustainable Groundwater Management
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/calculations.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/main-auth.js"></script>
+</body>
+</html>
